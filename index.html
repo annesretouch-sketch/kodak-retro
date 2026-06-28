@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Redirecting...</title></head>
+<body>
+<p>Taking you to Amazon...</p>
+<script>
+  var UK = "UK: https://amzn.to/43WKaNd";
+  var IN = "IN: https://amzn.to/4eHxApW";
+  fetch("https://freeipapi.com/api/json/")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d.countryCode==="GB") location.href=UK;
+      else if(d.countryCode==="IN") location.href=IN;
+      else location.href=UK;
+    })
+    .catch(function(){ location.href=UK; });
+</script>
+</body>
+</html>
